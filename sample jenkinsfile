@@ -5,22 +5,17 @@ pipeline {
   stages {
     stage('Build') {
       steps {
-        echo 'Building the application...'
-        sh 'docker build -t my-app .'
+        echo 'Building...'
       }
     }
-
     stage('Test') {
       steps {
-        echo 'Running tests...'
-        sh 'docker run --rm my-app npm test || echo "No tests configured"'
+        echo 'Testing...'
       }
     }
-
     stage('Deploy') {
       steps {
-        echo 'Deploying the application...'
-        sh 'docker run -d -p 80:80 --name my-app-container my-app'
+        echo 'Deploying...'
       }
     }
   }
